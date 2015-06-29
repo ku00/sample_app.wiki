@@ -86,9 +86,26 @@ https://secure.gravatar.com/avatar/#{Digest::MD5::hexdigest(email.downcase)}
 
 # Chapter8 - ログイン/ログアウトするぞ!
 
-# Chapter9 -
 
-# Chapter10 -
+
+# Chapter9 - ユーザの更新、閲覧、削除をするぞ!
+
+- Friendly forwarding
+  1. ログインが必要なページにアクセス
+  2. ログイン画面に遷移する(この時sessionにrequest.urlを保存する)
+  3. ログインする
+  4. i.でアクセスしようしたページにリダイレクトされる(sessionからurlを取り出す)
+
+# Chapter10 - アカウントの有効化とパスワードリセットをするぞ!
+
+- `test/mailers/previews/` 以下を設定することでローカル環境でメールの確認をすることができる
+- `send` メソッドでレシーバが持ってるメソッドを呼び出すことができ、引数にシンボルだけでなく文字列でもメソッドを渡すことができる
+  - 引数を文字列で渡して変数展開させて、名前の似たメソッドを呼び出すテクニックがある
+  - 今回みたいに複数のtokenで同じような処理を行う場合なんかは有効
+
+```ruby
+user.send("#{attribute}_digest")
+```
 
 # Chapter11 - Micropostsモデルを作るぞ!
 
