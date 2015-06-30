@@ -7,33 +7,49 @@
   - 何をやったかは各Chapterの「What we learned in this chapter」を読めばよいと思っているので
 - 自分が学んだことや覚えておきたいことなどを書こうと思う
 
-# Chapter1
+# Chapter1 - ゼロからデプロイまでするぞ!
 
-> we’ll get started with Ruby on Rails by installing all the necessary software and by setting up our development environment.
+- newでアプリケーションの作成
 
-# Chapter2
+```bash
+$ rails _4.2.2_ new hello_app
+```
 
-> we’ll make a second project, whose purpose is to demonstrate the basic workings of a Rails application.
+# Chapter2 - デモ用アプリをつくるぞ!
 
+- scaffoldで大体の枠組みをアプリケーションを動作させるのに必要なものをつくってくれる
 
-# Chapter3
+```bash
+$ rails generate scaffold User name:string email:string
+```
+
+- [MVCの図](https://softcover.s3.amazonaws.com/636/ruby_on_rails_tutorial_3rd_edition/images/figures/mvc_detailed.png)
+
+- [Controllerの継承関係](https://softcover.s3.amazonaws.com/636/ruby_on_rails_tutorial_3rd_edition/images/figures/demo_controller_inheritance.png)
+
+# Chapter3 - ほぼ静的なページをつくるぞ!
 
 > In this chapter, we will begin developing the professional-grade sample application that will serve as our example throughout the rest of this tutorial.
 
 このChapterから専門家級のサンプルアプリケーションを作り始める。
 このChapterでは主な静的ページを作成する。
 
-## なぜ静的ページ?
+### なぜ静的ページ?
 
 > Despite its apparent simplicity, making static pages is a highly instructive exercise, rich in implications—a perfect start for our nascent application.
 
 単純な静的ページを作ることは、萌芽期のアプリケーションを作る上でとても役に立つ練習だから。
 
-## 機能ごとにブランチを切って作業するとよい
+### 機能ごとにブランチを切って作業するとよい
 
 > it’s a good practice to do our work on a separate topic branch rather than the master branch.
 
-## 作り方
+```bash
+$ git checkout master
+$ git checkout -b static-pages
+```
+
+### 作り方
 
 > To get started with static pages, we’ll first generate a controller using the same Rails generate script we used in Chapter 2 to generate scaffolding.
 
@@ -41,8 +57,21 @@
 $ rails generate controller StaticPages home help
 ```
 
+- generateで生成したcontrollerやmodelはdestroyで削除できる
+  - 関連ファイルも削除してくれるので手動で消すよりこちらを使うほうがよい
+
+```bash
+$ rails destroy  controller StaticPages home help
+$ rails destroy model User
+```
+
+- layoutに動的にパラメータを渡したい場合は `provide` というヘルパーメソッドを使うといい
+
 # Chapter4
 
+- `''` は式展開やバックスラッシュ記法が使えない( `""` は使える )
+- `nil` や `0` は `!` で真偽値を返すようになる
+- 詳しくはパRubyとか読んだ方がよさそう
 
 # Chapter5 - レイアウトするぞ!
 
@@ -86,7 +115,8 @@ https://secure.gravatar.com/avatar/#{Digest::MD5::hexdigest(email.downcase)}
 
 # Chapter8 - ログイン/ログアウトするぞ!
 
-
+- ログインログアウトはsessionのcreate, destroyで実現できる
+- remember_me等の機能で用いるtokenはそのままDBに保存するのはよくないので、ハッシュ(ダイジェスト)化してから保存する
 
 # Chapter9 - ユーザの更新、閲覧、削除をするぞ!
 
