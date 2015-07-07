@@ -3,7 +3,7 @@
 ### git
 
 - sample_app持ってくるのにgitが必要だからまずそれをインストールする
-[この記事を参考にやる](http://www.server-memo.net/memo/github/github-install.html)
+  - http://www.server-memo.net/memo/github/github-install.html
 - `yum list|grep git` でgitがいるのにgitコマンドが使えない?パスが通ってないだけ?でもremoveもできない
   - インストールしてあるものは `yum list installed` で調べられたというオチ
 - make installまで終わったのにgitコマンドが使えない!
