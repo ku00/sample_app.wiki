@@ -52,7 +52,7 @@
   - nodejsが必要っぽい?
   - yumで見つからないからwget使って直でいれる
 
-## rails sしてみる
+## rails server
 
 - portの設定をする
 - vagrant reload
